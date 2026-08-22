@@ -1,7 +1,7 @@
 # =========================================================================
 # Python FastAPI AI Anomaly Service Dockerfile
 # =========================================================================
-FROM python:3.11-slim AS runner
+FROM python:3.13-slim AS runner
 
 WORKDIR /app
 
