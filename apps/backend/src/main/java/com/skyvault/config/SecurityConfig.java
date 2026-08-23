@@ -41,34 +41,35 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-                .csrf(AbstractHttpConfigurer::disable)
-                .exceptionHandling(exception -> exception
-                        .authenticationEntryPoint(authenticationEntryPoint)
-                )
-                .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                )
-                .authorizeHttpRequests(authorize -> authorize
-                        // Public Endpoints
-                        .requestMatchers("/api/v1/auth/login").permitAll()
-                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+   @Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    http
+            .csrf(AbstractHttpConfigurer::disable)
+            .exceptionHandling(exception -> exception
+                    .authenticationEntryPoint(authenticationEntryPoint)
+            )
+            .sessionManagement(session -> session
+                    .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            )
+            .authorizeHttpRequests(authorize -> authorize
+                    // Public Endpoints
+                    .requestMatchers("/api/v1/auth/login").permitAll()
+                    .requestMatchers("/api/v1/telemetry/ingest").permitAll() // <--- ADD THIS LINE HERE
+                    .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 
-                        // Admin-Only Endpoint for registering new accounts
-                        .requestMatchers("/api/v1/auth/register").hasAuthority("ROLE_ADMIN")
+                    // Admin-Only Endpoint for registering new accounts
+                    .requestMatchers("/api/v1/auth/register").hasAuthority("ROLE_ADMIN")
 
-                        // Role-Based Operational Endpoints (Future Expansion Placeholders)
-                        .requestMatchers("/api/v1/investigations/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_INVESTIGATOR")
-                        .requestMatchers("/api/v1/telemetry/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_AIRLINE_OPS", "ROLE_INVESTIGATOR")
+                    // Role-Based Operational Endpoints (Future Expansion Placeholders)
+                    .requestMatchers("/api/v1/investigations/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_INVESTIGATOR")
+                    .requestMatchers("/api/v1/telemetry/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_AIRLINE_OPS", "ROLE_INVESTIGATOR")
 
-                        // Any other request requires authentication
-                        .anyRequest().authenticated()
-                );
+                    // Any other request requires authentication
+                    .anyRequest().authenticated()
+            );
 
-        http.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class);
+    http.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
-        return http.build();
-    }
+    return http.build();
+}
 }
