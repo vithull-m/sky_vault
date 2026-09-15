@@ -1,5 +1,63 @@
 # SkyVault
 
+## 🚀 Run Commands
+
+### Run the full stack with Docker Compose
+```bash
+cd d:\sky_vault
+docker-compose -f deployment/docker-compose.yml up --build
+```
+
+### Stop the full stack
+```bash
+cd d:\sky_vault
+docker-compose -f deployment/docker-compose.yml down
+```
+
+### Run backend manually
+```bash
+cd d:\sky_vault\apps\backend
+mvn clean install
+mvn spring-boot:run
+```
+
+### Run AI service manually
+```bash
+cd d:\sky_vault\apps\ai-service
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8082 --reload
+```
+
+### Run frontend manually
+```bash
+cd d:\sky_vault\apps\frontend
+npm install
+npm run dev
+```
+
+### Run flight simulator manually
+```bash
+cd d:\sky_vault\apps\flight-simulator
+mvn clean install
+mvn spring-boot:run
+```
+
+### Optional production frontend build
+```bash
+cd d:\sky_vault\apps\frontend
+npm run build
+npm run preview
+```
+
+> **Access URLs**
+> - Frontend: http://localhost:3000
+> - Backend: http://localhost:8080
+> - AI Service Docs: http://localhost:8082/docs
+
+---
+
 > **AI-Based Intelligent Cloud Flight Recorder with Blockchain-Based Data Integrity Verification**
 
 SkyVault is an enterprise-grade final-year capstone project designed to securely ingest, process, analyze, and store flight telemetry data in real time. It combines high-frequency cloud flight recording (Black Box), real-time **AI/ML anomaly detection**, an immutable **cryptographic blockchain hash-chain ledger** for data tamper verification, and an **air safety investigation portal**.
