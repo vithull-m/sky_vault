@@ -1,4 +1,5 @@
 # SkyVault
+SkyVault is an enterprise-grade final-year capstone project designed to securely ingest, process, analyze, and store flight telemetry data in real time. It combines high-frequency cloud flight recording (Black Box), real-time AI/ML anomaly detection, an immutable cryptographic blockchain hash-chain ledger for data tamper verification, and an air safety investigation portal.
 
 ## 🚀 Run Commands
 
